@@ -140,6 +140,11 @@ class Settings(BaseSettings):
     snapshot_max_compression_ratio: int = 200
     snapshot_stale_after_s: int = 86_400
     snapshot_worker_job_timeout_s: int = 3600
+    # Snapshots that contain Spotify data. No upper bound: self-hosters choose.
+    spotify_snapshot_retention_s: int = Field(default=3600, gt=0)
+    spotify_snapshot_delete_on_shutdown: bool = True
+    # Cached Spotify playlist refs and tracks are refetched and purged after this.
+    spotify_cache_ttl_s: int = Field(default=86_400, gt=0)
 
     # Spotify OAuth (set in .env)
     spotify_client_id: str = ""

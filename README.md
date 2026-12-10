@@ -172,6 +172,7 @@ documented in the [configuration guide](docs/CONFIGURATION.md).
 | Provider credentials and redirect URLs | Configure only the integrations you use; see [Connecting providers](docs/CONNECTING_PROVIDERS.md) |
 | `OPE_MIGRATION_SAFE_*` | Adjust the default warnings: 1 playlist/job, 50 tracks/job, 250 tracks/day, and 120 seconds between jobs |
 | `OPE_SNAPSHOT_DIR` | Use durable storage writable by both API and worker; Compose shares `/data/snapshots` |
+| `OPE_SPOTIFY_SNAPSHOT_*`, `OPE_SPOTIFY_CACHE_TTL_S` | Spotify snapshots are deleted after 1 hour and on shutdown, and the Spotify cache expires after 24 hours; read [Spotify compliance](docs/SPOTIFY_COMPLIANCE.md) before changing them |
 | `OPE_GENERATOR_*` | Enable an optional model endpoint/backend and model name |
 | `OPE_PUBLIC_BASE_URL`, `OPE_OWNER_ACCESS_TOKEN` | Enable opt-in sharing with a separate strong owner token; see [Sharing](docs/PLAYLIST_SHARING.md) |
 
@@ -246,6 +247,7 @@ or the categorized [`docs/` source index](docs/README.md). Start with:
 
 - [Configuration](docs/CONFIGURATION.md)
 - [Connecting providers](docs/CONNECTING_PROVIDERS.md)
+- [Spotify compliance for self-hosters](docs/SPOTIFY_COMPLIANCE.md)
 - [Product purpose and design principles](docs/PRODUCT.md)
 - [Architecture and provider contract](docs/DESIGN.md)
 - [Continuous integration](docs/CI.md)

@@ -1,3 +1,5 @@
+from datetime import UTC, datetime
+
 from app.api import playlists
 from app.api.playlists import _annotate_playlist_ref, _PlaylistMigrationSummary
 from app.core.models import Playlist, PlaylistKind, PlaylistRef, Track
@@ -234,6 +236,7 @@ async def test_cached_playlist_refs_skip_provider_call() -> None:
                 rows=[
                     orm.CachedPlaylistRef(
                         user_id="local",
+                        updated_at=datetime.now(UTC),
                         provider="spotify",
                         account_id="account",
                         playlist_id="playlist",
@@ -267,6 +270,7 @@ async def test_cached_spotify_liked_songs_preserves_collection_kind() -> None:
                 rows=[
                     orm.CachedPlaylistRef(
                         user_id="local",
+                        updated_at=datetime.now(UTC),
                         provider="spotify",
                         account_id="account",
                         playlist_id=SPOTIFY_SAVED_TRACKS_PLAYLIST_ID,
@@ -297,6 +301,7 @@ async def test_cached_playlist_tracks_skip_provider_call_when_snapshot_matches()
             FakeResult(
                 row=orm.CachedPlaylistRef(
                     user_id="local",
+                    updated_at=datetime.now(UTC),
                     provider="spotify",
                     account_id="account",
                     playlist_id="playlist",
@@ -308,6 +313,7 @@ async def test_cached_playlist_tracks_skip_provider_call_when_snapshot_matches()
             FakeResult(
                 row=orm.CachedPlaylistTracks(
                     user_id="local",
+                    updated_at=datetime.now(UTC),
                     provider="spotify",
                     account_id="account",
                     playlist_id="playlist",

@@ -62,6 +62,7 @@ Settings are grouped by a common prefix wherever possible:
 | Synchronization | `OPE_SYNC_*` | [Scheduled sync](SYNCHRONIZATION.md#configuration) |
 | Organizer | `OPE_ORGANIZER_*` | [Playlist Organizer](PLAYLIST_ORGANIZER.md#durable-jobs-and-retries) |
 | Snapshots | `OPE_SNAPSHOT_*` | [Local snapshots](SNAPSHOTS.md#storage-and-persistence) |
+| Spotify data retention | `OPE_SPOTIFY_SNAPSHOT_RETENTION_S`, `OPE_SPOTIFY_SNAPSHOT_DELETE_ON_SHUTDOWN`, `OPE_SPOTIFY_CACHE_TTL_S` | [Spotify compliance](SPOTIFY_COMPLIANCE.md#what-the-app-does-by-default) |
 | Public sharing | `OPE_PUBLIC_BASE_URL`, `OPE_OWNER_*`, `OPE_SHARE_*` | [Playlist sharing](PLAYLIST_SHARING.md#configure-the-instance) |
 
 ## Migration guardrails
@@ -85,6 +86,10 @@ default timeout.
   sync is not recovered as stale.
 - The API and worker must use the same `OPE_SNAPSHOT_DIR`. Docker Compose mounts the
   shared `snapshots` volume at `/data/snapshots`.
+- Snapshots with Spotify as a source are deleted after 1 hour and on graceful
+  shutdown by default, independent of profile retention. Raising the age or turning
+  off shutdown deletion is your responsibility; see
+  [Spotify compliance](SPOTIFY_COMPLIANCE.md#changing-the-defaults).
 - Public sharing stays disabled while `OPE_PUBLIC_BASE_URL` is empty. Enabling it
   also requires a separate strong `OPE_OWNER_ACCESS_TOKEN`.
 - Portable exports default to 100 playlists per download and do not impose a track

@@ -33,12 +33,13 @@ _SAFE_METADATA_KEYS = {
     "applemusic_genres",
     "applemusic_library_id",
     "applemusic_url",
-    "spotify_album_id",
-    "spotify_popularity",
     "tidal_media_tags",
     "tidal_popularity",
     "tidal_version",
 }
+# Spotify-specific fields are no longer written to snapshots (Spotify Developer Terms).
+# Older archives may still contain them, so reads accept and drop them.
+_LEGACY_DROPPED_METADATA_KEYS = {"spotify_album_id", "spotify_popularity"}
 _SENSITIVE_QUERY_KEYS = {
     "access_token",
     "api_key",
@@ -761,7 +762,7 @@ class SnapshotStorage:
                 items_digest.update(line)
                 item_count += 1
                 if collect_tracks:
-                    tracks.append(track)
+                    tracks.append(_without_legacy_metadata(track))
 
         if playlist_metadata is None:
             raise SnapshotIntegrityError(f"snapshot collection is empty: {collection.path}")
@@ -981,8 +982,24 @@ def _snapshot_track(track: Track) -> Track:
     )
 
 
+def _without_legacy_metadata(track: Track) -> Track:
+    if not _LEGACY_DROPPED_METADATA_KEYS & set(track.metadata):
+        return track
+    return track.model_copy(
+        update={
+            "metadata": {
+                key: value
+                for key, value in track.metadata.items()
+                if key not in _LEGACY_DROPPED_METADATA_KEYS
+            }
+        }
+    )
+
+
 def _assert_snapshot_track_safe(track: Track) -> None:
-    unexpected_keys = set(track.metadata) - _SAFE_METADATA_KEYS
+    unexpected_keys = (
+        set(track.metadata) - _SAFE_METADATA_KEYS - _LEGACY_DROPPED_METADATA_KEYS
+    )
     if unexpected_keys:
         raise SnapshotIntegrityError(
             f"snapshot track metadata contains unsupported keys: {sorted(unexpected_keys)[0]}"

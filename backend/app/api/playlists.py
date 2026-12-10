@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -19,6 +20,7 @@ from app.db.account_scope import migration_source_history, provider_account_hist
 from app.db.base import get_session
 from app.db.repositories import AccountNotFound, CredentialNotFound, load_fresh_credential
 from app.providers.spotify.adapter import SPOTIFY_SAVED_TRACKS_PLAYLIST_ID
+from app.settings import get_settings
 
 router = APIRouter(prefix="/api/playlists", tags=["playlists"])
 _SPOTIFY_SAVED_TRACKS_NAME = "Liked Songs"
@@ -176,6 +178,15 @@ def _uses_snapshot_cache(provider: str) -> bool:
     return provider == "spotify"
 
 
+def _cache_is_fresh(updated_at: datetime | None, *, now: datetime | None = None) -> bool:
+    if updated_at is None:
+        return False
+    if updated_at.tzinfo is None:
+        updated_at = updated_at.replace(tzinfo=UTC)
+    ttl = timedelta(seconds=get_settings().spotify_cache_ttl_s)
+    return (now or datetime.now(UTC)) - updated_at < ttl
+
+
 async def _playlist_refs(
     session: AsyncSession,
     *,
@@ -287,7 +298,10 @@ async def _cached_playlist_refs(
         )
         .order_by(orm.CachedPlaylistRef.name.asc())
     )
-    refs = [_playlist_ref_from_cache(row) for row in (await session.execute(stmt)).scalars()]
+    rows = list((await session.execute(stmt)).scalars())
+    if any(not _cache_is_fresh(row.updated_at) for row in rows):
+        return []
+    refs = [_playlist_ref_from_cache(row) for row in rows]
     if provider == "spotify" and all(
         ref.id != SPOTIFY_SAVED_TRACKS_PLAYLIST_ID for ref in refs
     ):
@@ -385,6 +399,7 @@ async def _persist_playlist_refs(
         row.tracks_href = ref.tracks_href
         row.provider_created_at = ref.created_at
         row.provider_updated_at = ref.updated_at
+        row.updated_at = datetime.now(UTC)
     await session.flush()
 
 
@@ -405,7 +420,7 @@ async def _cached_playlist_tracks(
         orm.CachedPlaylistTracks.snapshot_id == snapshot_id,
     )
     row = (await session.execute(stmt)).scalar_one_or_none()
-    if row is None:
+    if row is None or not _cache_is_fresh(row.updated_at):
         return None
     return Playlist(
         id=row.playlist_id,
@@ -461,6 +476,7 @@ async def _persist_playlist_tracks(
     row.name = playlist.name
     row.owner_id = playlist.owner_id
     row.tracks = tracks
+    row.updated_at = datetime.now(UTC)
     await session.flush()
 
 

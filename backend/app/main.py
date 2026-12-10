@@ -5,6 +5,9 @@ Importing :mod:`app.providers` registers the bundled provider adapters.
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -27,11 +30,20 @@ from app.api import (
     unified_playlists,
 )
 from app.core.logging import configure_share_token_redaction
+from app.jobs.snapshot import purge_spotify_snapshots_on_shutdown
 from app.settings import get_settings
 
 configure_share_token_redaction()
 settings = get_settings()
-app = FastAPI(title="Open Playlist Engine", version=__version__)
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    yield
+    await purge_spotify_snapshots_on_shutdown()
+
+
+app = FastAPI(title="Open Playlist Engine", version=__version__, lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
