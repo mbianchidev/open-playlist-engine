@@ -116,6 +116,60 @@ async def cleanup_profile_snapshots(
     return CleanupResult(deleted_count=deleted_count, deleted_bytes=deleted_bytes)
 
 
+SPOTIFY_PROVIDER = "spotify"
+_ACTIVE_SNAPSHOT_STATUSES = {"pending", "running"}
+
+
+async def purge_spotify_snapshots(
+    session: AsyncSession,
+    *,
+    storage: SnapshotStorage,
+    max_age_s: int | None,
+    now: datetime | None = None,
+) -> CleanupResult:
+    """Delete finished snapshots that contain Spotify data.
+
+    ``max_age_s=None`` deletes every finished Spotify snapshot (shutdown purge).
+    Pending and running snapshots are left to the job and stale reconciliation.
+    """
+    now = now or datetime.now(UTC)
+    cutoff = None if max_age_s is None else now - timedelta(seconds=max_age_s)
+    rows = list(
+        (
+            await session.execute(
+                select(orm.LibrarySnapshot).where(
+                    orm.LibrarySnapshot.status.not_in(_ACTIVE_SNAPSHOT_STATUSES)
+                )
+            )
+        ).scalars()
+    )
+    deleted_count = 0
+    deleted_bytes = 0
+    for snapshot in rows:
+        if SPOTIFY_PROVIDER not in (snapshot.source_providers or []):
+            continue
+        if cutoff is not None and (
+            snapshot.created_at is None or _aware(snapshot.created_at) > cutoff
+        ):
+            continue
+        try:
+            await delete_snapshot_record(session, snapshot, storage)
+        except (OSError, SnapshotPathError):
+            logger.exception(
+                "could not delete Spotify snapshot snapshot_id=%s", snapshot.id
+            )
+            continue
+        deleted_count += 1
+        deleted_bytes += snapshot.size_bytes
+        logger.info(
+            "deleted Spotify snapshot snapshot_id=%s size_bytes=%s reason=%s",
+            snapshot.id,
+            snapshot.size_bytes,
+            "shutdown" if max_age_s is None else "retention",
+        )
+    return CleanupResult(deleted_count=deleted_count, deleted_bytes=deleted_bytes)
+
+
 async def reconcile_snapshot_storage(
     session: AsyncSession,
     *,

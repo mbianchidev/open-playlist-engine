@@ -17,6 +17,7 @@ from app.settings import get_settings
 from app.snapshots.bundle import SnapshotSource
 from app.snapshots.service import (
     cleanup_profile_snapshots,
+    purge_spotify_snapshots,
     reconcile_snapshot_storage,
     snapshot_storage,
 )
@@ -137,6 +138,38 @@ async def snapshot_worker_startup(ctx: dict) -> None:
             storage=snapshot_storage(settings),
             stale_after_s=settings.snapshot_stale_after_s,
         )
+
+
+async def purge_expired_spotify_snapshots(ctx: dict) -> int:
+    settings = get_settings()
+    async with get_sessionmaker()() as session:
+        result = await purge_spotify_snapshots(
+            session,
+            storage=snapshot_storage(settings),
+            max_age_s=settings.spotify_snapshot_retention_s,
+        )
+    return result.deleted_count
+
+
+async def purge_spotify_snapshots_on_shutdown() -> int:
+    settings = get_settings()
+    if not settings.spotify_snapshot_delete_on_shutdown:
+        return 0
+    try:
+        async with get_sessionmaker()() as session:
+            result = await purge_spotify_snapshots(
+                session,
+                storage=snapshot_storage(settings),
+                max_age_s=None,
+            )
+    except Exception:
+        logger.exception("shutdown purge of Spotify snapshots failed")
+        return 0
+    return result.deleted_count
+
+
+async def snapshot_worker_shutdown(ctx: dict) -> None:
+    await purge_spotify_snapshots_on_shutdown()
 
 
 async def _mark_snapshot_failed(

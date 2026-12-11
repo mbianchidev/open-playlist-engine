@@ -215,6 +215,23 @@ async def load_fresh_credential(
     return credential, account
 
 
+async def purge_expired_playlist_cache(
+    session: AsyncSession,
+    *,
+    older_than: datetime,
+) -> int:
+    tracks = await session.execute(
+        delete(orm.CachedPlaylistTracks).where(
+            orm.CachedPlaylistTracks.updated_at < older_than
+        )
+    )
+    refs = await session.execute(
+        delete(orm.CachedPlaylistRef).where(orm.CachedPlaylistRef.updated_at < older_than)
+    )
+    await session.commit()
+    return (tracks.rowcount or 0) + (refs.rowcount or 0)
+
+
 async def invalidate_playlist_cache(
     session: AsyncSession,
     *,

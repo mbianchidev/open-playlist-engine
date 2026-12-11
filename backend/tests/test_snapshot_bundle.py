@@ -141,10 +141,7 @@ async def test_bundle_creation_streams_tracks_and_removes_credentials(tmp_path: 
         expected_archive_sha256=result.archive_sha256,
     )
     first = playlist.tracks[0]
-    assert first.metadata == {
-        "spotify_album_id": "album-1",
-        "spotify_popularity": 42,
-    }
+    assert first.metadata == {}
     assert first.provider_uris["spotify"] == "https://open.spotify.com/track/0?si=share-id"
     assert first.artwork_uri == "https://images.example/cover.jpg?size=large"
 
@@ -154,6 +151,8 @@ async def test_bundle_creation_streams_tracks_and_removes_credentials(tmp_path: 
     assert b"access_token" not in payload
     assert b"refresh_token" not in payload
     assert b"preview.mp3" not in payload
+    assert b"spotify_popularity" not in payload
+    assert b"spotify_album_id" not in payload
     assert b"account-secret-id" not in payload
 
 

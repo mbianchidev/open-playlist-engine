@@ -73,6 +73,8 @@ or refresh tokens, cookies, raw auth headers, private keys, or audio files.
 Sensitive URL query parameters are removed. Spotify preview-audio URLs and unknown
 opaque provider metadata are omitted. The small v1 metadata allow-list preserves
 known non-secret provider identifiers, genres/tags, versions, and popularity.
+Spotify-specific fields (`spotify_album_id`, `spotify_popularity`) are not written;
+older archives that contain them stay valid and drop them on read.
 
 Imports reject:
 
@@ -105,6 +107,20 @@ pending, and running rows are not treated as retained backups.
 Automatic cleanup runs after successful or partial creation. **Clean up now** runs
 the same policy manually. Imported profile-less archives are never auto-retained;
 delete them explicitly.
+
+### Snapshots containing Spotify data
+
+Snapshots with Spotify as a source follow a stricter, instance-wide policy on top of
+the profile settings:
+
+- they are deleted `OPE_SPOTIFY_SNAPSHOT_RETENTION_S` seconds after creation
+  (default 3600, no maximum), checked every 5 minutes by the worker;
+- they are deleted when the API or worker shuts down gracefully, unless
+  `OPE_SPOTIFY_SNAPSHOT_DELETE_ON_SHUTDOWN=false`.
+
+Pending and running snapshots are never removed mid-creation. Changing either setting
+is the self-hoster's responsibility; read [Spotify compliance](SPOTIFY_COMPLIANCE.md)
+first.
 
 Every deletion stages and removes only a generated file inside
 `OPE_SNAPSHOT_DIR`. If staging fails, the database row remains.

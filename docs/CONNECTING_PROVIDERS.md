@@ -63,7 +63,10 @@ tracks for that snapshot. Normal app refreshes use the cache. Use **Refresh
 playlists** only after adding or changing playlists so the app can discover new
 snapshot IDs. Use **Refresh songs** inside a playlist only when you need to force a
 track refresh; otherwise cached songs are reused until the playlist snapshot
-changes.
+changes or the cache expires. Cached Spotify playlists and songs expire after
+`OPE_SPOTIFY_CACHE_TTL_S` seconds (default 86400, 24 hours); the next view refetches
+them and the worker purges expired rows hourly. See
+[Spotify compliance](SPOTIFY_COMPLIANCE.md) for your duties as a self-hoster.
 
 ### Spotify organizer behavior
 

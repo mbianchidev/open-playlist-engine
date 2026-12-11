@@ -15,6 +15,8 @@ project overview and quick start, return to the [root README](../README.md).
   operational relationships.
 - [Connecting providers](CONNECTING_PROVIDERS.md) — Spotify, Tidal, Apple Music, and
   YouTube Music setup.
+- [Spotify compliance](SPOTIFY_COMPLIANCE.md): self-hoster duties, Spotify data
+  retention defaults, and an attribution check.
 - [Continuous integration](CI.md) — required checks and their local equivalents.
 
 ## Contributors
