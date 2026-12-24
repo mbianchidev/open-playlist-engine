@@ -53,6 +53,7 @@ nav:
       - Spotify compliance: SPOTIFY_COMPLIANCE.md
       - PostgreSQL 18 upgrade: POSTGRES_UPGRADE.md
       - Continuous integration: CI.md
+  - Privacy and cookies: PRIVACY.md
   - Contributing:
       - Development: DEVELOPMENT.md
       - Contributor guide: https://github.com/mbianchidev/open-playlist-engine/blob/main/CONTRIBUTING.md
@@ -79,4 +80,4 @@ extra_css:
 extra_javascript:
   - javascripts/copy-code.js
 
-copyright: 'Open Playlist Engine is available under the MIT License. Part of <a href="https://music.synctune.it">Synctune Music</a>.'
+copyright: 'Open Playlist Engine is available under the MIT License. Part of <a href="https://music.synctune.it">Synctune Music</a>. <a href="/PRIVACY/">Privacy and cookies</a>.'
