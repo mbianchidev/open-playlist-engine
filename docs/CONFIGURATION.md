@@ -9,11 +9,11 @@ cp .env.example .env
 
 Keep `.env` local. It can contain provider secrets, private keys, model credentials,
 and tokens.
-[`.env.example`](https://github.com/mbianchidev/open-playlist-engine/blob/main/.env.example)
+[`.env.example`](https://github.com/synctune-music/open-playlist-engine/blob/main/.env.example)
 is the primary template for
 operator-facing settings and defaults; infrastructure connection defaults also live
 in
-[`backend/app/settings.py`](https://github.com/mbianchidev/open-playlist-engine/blob/main/backend/app/settings.py).
+[`backend/app/settings.py`](https://github.com/synctune-music/open-playlist-engine/blob/main/backend/app/settings.py).
 
 ## Base settings
 
@@ -96,7 +96,7 @@ default timeout.
   limit.
 
 Review
-[`.env.example`](https://github.com/mbianchidev/open-playlist-engine/blob/main/.env.example)
+[`.env.example`](https://github.com/synctune-music/open-playlist-engine/blob/main/.env.example)
 before changing limits; it records the
 operator-facing limits and their expected units.
 

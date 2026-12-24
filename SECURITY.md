@@ -3,7 +3,7 @@
 ## Supported versions
 
 Security fixes are supported on the current `main` branch and the
-[latest stable release](https://github.com/mbianchidev/open-playlist-engine/releases/latest).
+[latest stable release](https://github.com/synctune-music/open-playlist-engine/releases/latest).
 Prereleases and older stable releases are not separate supported security
 branches. Older releases do not receive backported security fixes.
 
@@ -19,7 +19,7 @@ acknowledgment, update or remediation deadline.
 ## Report a vulnerability privately
 
 Use GitHub's enabled
-[private vulnerability reporting](https://github.com/mbianchidev/open-playlist-engine/security/advisories/new)
+[private vulnerability reporting](https://github.com/synctune-music/open-playlist-engine/security/advisories/new)
 for this repository. Do not report suspected vulnerabilities in public issues,
 pull requests or discussions.
 

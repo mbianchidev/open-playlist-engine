@@ -1,16 +1,16 @@
 # Development
 
 Start with the
-[contributor guide](https://github.com/mbianchidev/open-playlist-engine/blob/main/CONTRIBUTING.md).
+[contributor guide](https://github.com/synctune-music/open-playlist-engine/blob/main/CONTRIBUTING.md).
 Coding agents must also read
-[AGENTS.md](https://github.com/mbianchidev/open-playlist-engine/blob/main/AGENTS.md).
+[AGENTS.md](https://github.com/synctune-music/open-playlist-engine/blob/main/AGENTS.md).
 The [system tour](HOW_IT_WORKS.md), [design](DESIGN.md), and [CI guide](CI.md)
 describe the architecture and quality gates.
 
 ## Choose a setup
 
 For the complete container stack, follow the
-[README quick start](https://github.com/mbianchidev/open-playlist-engine#quick-start).
+[README quick start](https://github.com/synctune-music/open-playlist-engine#quick-start).
 It supplies the API, worker, frontend, PostgreSQL and Valkey. Rebuild with
 `docker compose build --no-cache` after changing source or dependencies.
 
@@ -145,7 +145,7 @@ against real libraries as part of a test run.
 
 For UI changes, verify keyboard operation, focus, narrow layouts and affected
 workflows with mocked accounts. Follow
-[accessibility verification](https://github.com/mbianchidev/open-playlist-engine/blob/main/ACCESSIBILITY.md#verification).
+[accessibility verification](https://github.com/synctune-music/open-playlist-engine/blob/main/ACCESSIBILITY.md#verification).
 Regenerate the FastAPI and TypeScript contracts together after public API changes,
 as described in the CI guide.
 
@@ -174,7 +174,7 @@ To add a provider, implement `ProviderAdapter` under
 `backend/app/providers/<name>/adapter.py`, declare a `CapabilityDescriptor`,
 register it, and pass `backend/tests/conformance/`. Keep matching in core services,
 not adapters. See the [provider contract](DESIGN.md#section-5-provider-plugin-contract)
-and [backend guide](https://github.com/mbianchidev/open-playlist-engine/blob/main/backend/README.md).
+and [backend guide](https://github.com/synctune-music/open-playlist-engine/blob/main/backend/README.md).
 
 ## Build and distribution
 

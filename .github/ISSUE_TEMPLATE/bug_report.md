@@ -4,7 +4,7 @@ about: Report a reproducible problem or accessibility barrier
 ---
 
 For suspected security vulnerabilities, stop here and
-[report privately](https://github.com/mbianchidev/open-playlist-engine/security/advisories/new).
+[report privately](https://github.com/synctune-music/open-playlist-engine/security/advisories/new).
 Do not post provider credentials, session headers or personal library data.
 
 ### What happened?

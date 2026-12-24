@@ -1,7 +1,7 @@
 # Continuous integration
 
 The
-[`CI`](https://github.com/mbianchidev/open-playlist-engine/blob/main/.github/workflows/ci.yml)
+[`CI`](https://github.com/synctune-music/open-playlist-engine/blob/main/.github/workflows/ci.yml)
 workflow runs for pull requests, pushes to `main`, and manual dispatches.
 Pull-request runs cancel older runs for the same branch.
 
@@ -29,7 +29,7 @@ full smoke test.
 ## Documentation and Pages
 
 The
-[`Documentation`](https://github.com/mbianchidev/open-playlist-engine/blob/main/.github/workflows/pages.yml)
+[`Documentation`](https://github.com/synctune-music/open-playlist-engine/blob/main/.github/workflows/pages.yml)
 workflow validates changes to `docs/`, `mkdocs.yml`, `requirements-docs.txt`, and
 its own workflow file. It installs the pinned documentation requirements on
 Python 3.15 and runs a clean `python -m mkdocs build --strict`, then checks that

@@ -1,7 +1,7 @@
 blank_issues_enabled: true
 contact_links:
   - name: Report a security vulnerability privately
-    url: https://github.com/mbianchidev/open-playlist-engine/security/advisories/new
+    url: https://github.com/synctune-music/open-playlist-engine/security/advisories/new
     about: Do not disclose suspected vulnerabilities in public issues.
   - name: Setup and usage documentation
     url: https://op-engine.synctune.it/

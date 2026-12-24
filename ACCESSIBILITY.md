@@ -65,7 +65,7 @@ Apple MusicKit controls that this project does not own. Test those separately;
 synthetic provider fixtures do not validate their accessibility.
 
 Report accessibility barriers through the
-[bug report template](https://github.com/mbianchidev/open-playlist-engine/issues/new?template=bug_report.md).
+[bug report template](https://github.com/synctune-music/open-playlist-engine/issues/new?template=bug_report.md).
 Include the workspace/action, expected and actual behavior, browser/OS,
 viewport/zoom, and assistive technology if relevant. Redact personal data and
 credentials. Security-sensitive reports belong in [SECURITY.md](SECURITY.md).

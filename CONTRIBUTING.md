@@ -6,7 +6,7 @@ tests, accessibility improvements, and clearer documentation are welcome.
 ## Before you start
 
 - Read the [Code of Conduct](CODE_OF_CONDUCT.md).
-- Search [existing issues](https://github.com/mbianchidev/open-playlist-engine/issues)
+- Search [existing issues](https://github.com/synctune-music/open-playlist-engine/issues)
   before opening a bug report or feature proposal.
 - Discuss substantial behavior, architecture, or provider changes in an issue
   before implementing them.
@@ -47,7 +47,7 @@ narrow-screen behavior, and describe the checks you performed.
 
 ## Reports and proposals
 
-Use the [issue chooser](https://github.com/mbianchidev/open-playlist-engine/issues/new/choose)
+Use the [issue chooser](https://github.com/synctune-music/open-playlist-engine/issues/new/choose)
 for bug reports and feature requests. Include a minimal reproduction, the version
 or commit, deployment method, and expected versus actual behavior. Remove tokens,
 account identifiers, and personal library data from logs.

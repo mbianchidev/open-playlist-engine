@@ -2,13 +2,13 @@
 
 # Open Playlist Engine
 
-[![CI](https://github.com/mbianchidev/open-playlist-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/mbianchidev/open-playlist-engine/actions/workflows/ci.yml)
-[![Documentation](https://github.com/mbianchidev/open-playlist-engine/actions/workflows/pages.yml/badge.svg)](https://op-engine.synctune.it/)
+[![CI](https://github.com/synctune-music/open-playlist-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/synctune-music/open-playlist-engine/actions/workflows/ci.yml)
+[![Documentation](https://github.com/synctune-music/open-playlist-engine/actions/workflows/pages.yml/badge.svg)](https://op-engine.synctune.it/)
 
 [Website](https://op-engine.synctune.it/) ·
 [Documentation](docs/README.md) ·
-[Issues](https://github.com/mbianchidev/open-playlist-engine/issues) ·
-[Releases](https://github.com/mbianchidev/open-playlist-engine/releases)
+[Issues](https://github.com/synctune-music/open-playlist-engine/issues) ·
+[Releases](https://github.com/synctune-music/open-playlist-engine/releases)
 
 ![Library workspace showing an expanded playlist, provider copies, sync controls, and song availability across Spotify, Tidal, and YouTube Music.](docs/assets/app-library.png)
 
@@ -24,7 +24,7 @@ Spotify, Tidal, YouTube Music, and Apple Music, review uncertain matches, and ke
 portable exports on your own instance. It moves music-library metadata, not audio.
 
 It is the first reference implementation of the
-[`open-playlist`](https://github.com/mbianchidev/open-playlist) universal
+[`open-playlist`](https://github.com/synctune-music/open-playlist) universal
 `Playlist`/`Track` specification. Providers are plugin spokes around that universal
 format, so each new provider can work with every existing provider as both a source
 and a target.
@@ -68,7 +68,7 @@ are not required.
 Clone the repository and create your local settings:
 
 ```bash
-git clone https://github.com/mbianchidev/open-playlist-engine.git
+git clone https://github.com/synctune-music/open-playlist-engine.git
 cd open-playlist-engine
 cp .env.example .env
 ```
@@ -270,7 +270,7 @@ The [CI guide](docs/CI.md) lists the required checks. Use synthetic data only an
 follow the [AI policy](#ai-policy), [Code of Conduct](CODE_OF_CONDUCT.md), and
 [accessibility guidance](ACCESSIBILITY.md).
 
-Use the [issue chooser](https://github.com/mbianchidev/open-playlist-engine/issues/new/choose)
+Use the [issue chooser](https://github.com/synctune-music/open-playlist-engine/issues/new/choose)
 for bugs and proposals; suspected vulnerabilities belong in the private channel
 below.
 
@@ -278,7 +278,7 @@ below.
 
 Read [SECURITY.md](SECURITY.md) for supported versions, private reporting and
 coordinated disclosure. GitHub
-[private vulnerability reporting](https://github.com/mbianchidev/open-playlist-engine/security/advisories/new)
+[private vulnerability reporting](https://github.com/synctune-music/open-playlist-engine/security/advisories/new)
 is enabled. Do not post live credentials or personal library data in reports.
 
 ## License
