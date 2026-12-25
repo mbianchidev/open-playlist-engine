@@ -2,7 +2,7 @@ site_name: Open Playlist Engine
 site_description: Self-hosted playlist migration, generation, backup, and export
 site_url: https://op-engine.synctune.it/
 repo_name: GitHub
-repo_url: https://github.com/mbianchidev/open-playlist-engine
+repo_url: https://github.com/synctune-music/open-playlist-engine
 edit_uri: edit/main/docs/
 docs_dir: docs
 site_dir: site
@@ -56,10 +56,10 @@ nav:
   - Privacy and cookies: PRIVACY.md
   - Contributing:
       - Development: DEVELOPMENT.md
-      - Contributor guide: https://github.com/mbianchidev/open-playlist-engine/blob/main/CONTRIBUTING.md
-      - Accessibility: https://github.com/mbianchidev/open-playlist-engine/blob/main/ACCESSIBILITY.md
-      - Code of Conduct: https://github.com/mbianchidev/open-playlist-engine/blob/main/CODE_OF_CONDUCT.md
-      - Security policy: https://github.com/mbianchidev/open-playlist-engine/blob/main/SECURITY.md
+      - Contributor guide: https://github.com/synctune-music/open-playlist-engine/blob/main/CONTRIBUTING.md
+      - Accessibility: https://github.com/synctune-music/open-playlist-engine/blob/main/ACCESSIBILITY.md
+      - Code of Conduct: https://github.com/synctune-music/open-playlist-engine/blob/main/CODE_OF_CONDUCT.md
+      - Security policy: https://github.com/synctune-music/open-playlist-engine/blob/main/SECURITY.md
 
 markdown_extensions:
   - admonition

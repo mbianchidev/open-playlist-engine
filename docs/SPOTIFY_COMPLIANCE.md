@@ -11,7 +11,7 @@ This page is not legal advice.
 
 ## Who is responsible
 
-Open Playlist Engine is self-hosted software released under the [MIT licence](https://github.com/mbianchidev/open-playlist-engine/blob/main/LICENSE).
+Open Playlist Engine is self-hosted software released under the [MIT licence](https://github.com/synctune-music/open-playlist-engine/blob/main/LICENSE).
 The project does not run a hosted service, does not operate a Spotify developer app,
 and never receives your Spotify data.
 

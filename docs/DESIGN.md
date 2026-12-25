@@ -3,7 +3,7 @@
 > Any-to-any playlist migration across music providers (Spotify, YouTube /
 > YouTube Music, Tidal, Deezer, Apple Music, …) with a sleek UI and strictly
 > separated frontend/backend. This repo is the **first reference implementation**
-> of the [`open-playlist`](https://github.com/mbianchidev/open-playlist) spec.
+> of the [`open-playlist`](https://github.com/synctune-music/open-playlist) spec.
 
 This document is the source of truth for the architecture. It folds in a design
 review ("rubber-duck") pass — the notable revisions are called out as **[rev]**.

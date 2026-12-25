@@ -182,12 +182,12 @@ The application is available at `http://localhost:8080`. Start with
 ## Contribute
 
 Start with the [development guide](DEVELOPMENT.md) and
-[contributor guide](https://github.com/mbianchidev/open-playlist-engine/blob/main/CONTRIBUTING.md).
+[contributor guide](https://github.com/synctune-music/open-playlist-engine/blob/main/CONTRIBUTING.md).
 Follow the
-[accessibility guidance](https://github.com/mbianchidev/open-playlist-engine/blob/main/ACCESSIBILITY.md)
-and [Code of Conduct](https://github.com/mbianchidev/open-playlist-engine/blob/main/CODE_OF_CONDUCT.md).
+[accessibility guidance](https://github.com/synctune-music/open-playlist-engine/blob/main/ACCESSIBILITY.md)
+and [Code of Conduct](https://github.com/synctune-music/open-playlist-engine/blob/main/CODE_OF_CONDUCT.md).
 Report vulnerabilities through the
-[security policy](https://github.com/mbianchidev/open-playlist-engine/blob/main/SECURITY.md),
+[security policy](https://github.com/synctune-music/open-playlist-engine/blob/main/SECURITY.md),
 not public issues.
 
 <section class="standard-callout" markdown="1">
@@ -199,6 +199,6 @@ its API. The format, data model and API reference are published on the
 Open Playlist website.
 
 [Open the Open Playlist website](https://open-playlist.synctune.it/){ .button .button-primary }
-[View the engine on GitHub](https://github.com/mbianchidev/open-playlist-engine){ .button .button-secondary }
+[View the engine on GitHub](https://github.com/synctune-music/open-playlist-engine){ .button .button-secondary }
 
 </section>
