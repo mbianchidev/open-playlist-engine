@@ -3,7 +3,8 @@
 The
 [`CI`](https://github.com/synctune-music/open-playlist-engine/blob/main/.github/workflows/ci.yml)
 workflow runs for pull requests, pushes to `main`, and manual dispatches.
-Pull-request runs cancel older runs for the same branch.
+Pull-request runs cancel older runs for the same branch. Changes that touch only
+Markdown skip CI; the Pages workflow still publishes docs pushed to `main`.
 
 | Required check | Coverage |
 |---|---|
